@@ -13,7 +13,7 @@ test-mocks = ["mockall"]
 
 [dependencies]
 # Discord API
-serenity = { version = "0.12.5", features = ["client", "gateway", "model", "cache", "rustls_backend"] }
+serenity = { version = "0.12.5", default-features = false, features = ["client", "gateway", "model", "cache", "native_tls_backend"] }
 
 # Riot Games API
 riven = "2"

@@ -20,11 +20,17 @@ RUN cargo build --release --locked
 
 FROM alpine:3.23 AS runtime
 
-RUN apk --no-cache add ca-certificates
+RUN apk --no-cache add ca-certificates \
+    && addgroup -S app \
+    && adduser -S -G app app
 
 WORKDIR /app
 
 COPY --from=builder /app/target/release/sfg-bot .
 COPY analysis_prompts ./analysis_prompts
+
+RUN chown -R app:app /app
+
+USER app
 
 CMD ["./sfg-bot"]
