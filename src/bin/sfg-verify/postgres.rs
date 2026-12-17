@@ -205,10 +205,7 @@ pub fn pid_owns_data_dir(pid: u32, data_dir: &Path) -> VerifyResult<bool> {
     })?;
     let rendered = String::from_utf8_lossy(&cmdline).replace('\0', " ");
     let data = data_dir.to_string_lossy();
-    if !rendered.contains("postgres") || !rendered.contains(data.as_ref()) {
-        return Ok(false);
-    }
-    Ok(true)
+    Ok(rendered.contains("postgres") && rendered.contains(data.as_ref()))
 }
 
 pub fn stop(data_dir: &Path, bins: &PgBins) -> VerifyResult<()> {
